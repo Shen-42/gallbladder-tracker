@@ -14,7 +14,7 @@ To log your own meals, [run it yourself](#run-it-yourself).
 
 ## Why I built this
 
-On a weekend trip with friends, I felt nauseous all day and had pain in the upper right of my abdomen that
+On a weekend trip with friends to Guangxi, I felt nauseous all day and had pain in the upper right of my abdomen that
 I tried to ignore. Early the next morning it was bad enough that I called an ambulance, and I was diagnosed
 with cholecystitis, an inflamed gallbladder. My doctor told me to watch what I ate, especially fat. I found
 that hard to do day to day, and my symptoms came back because of it.
