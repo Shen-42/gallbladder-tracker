@@ -158,3 +158,7 @@ Java 21 and Spring Boot (web, security, data JPA), Thymeleaf for pages, PostgreS
   Agricultural Research Service.
 - The default limit of 10 g of fat per meal is the top of the 5 to 10 g per meal often advised during a gallbladder
   flare-up or recovery. Use your doctor's or dietitian's number if it differs.
+
+## License
+
+[MIT](LICENSE)
