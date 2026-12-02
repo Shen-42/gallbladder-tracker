@@ -20,7 +20,6 @@ public class SummaryService {
 
     /**
      * A meal is "followed" when an episode starts at or after the meal and at most {@code lookbackHours} later.
-     * {@code threshold} is null when no fat limit is set; then every meal counts as within it and the table is hidden.
      * {@code medianOnset} is null when no meal was followed.
      */
     public record Summary(BigDecimal threshold, int lookbackHours,
@@ -100,7 +99,7 @@ public class SummaryService {
         List<Duration> delays = new ArrayList<>();
         for (Outcome outcome : outcomes) {
             Meal meal = outcome.meal();
-            boolean over = threshold != null && meal.fatTotal().compareTo(threshold) > 0;
+            boolean over = meal.fatTotal().compareTo(threshold) > 0;
             if (outcome.followed()) {
                 delays.add(Duration.between(meal.getEatenAt(), outcome.onset()));
                 if (over) overFollowed++; else withinFollowed++;

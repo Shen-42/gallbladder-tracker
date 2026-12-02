@@ -15,9 +15,6 @@
 <main>
     <h1>Fat per meal</h1>
     <p class="muted" th:text="|Last ${days} days: ${chart.meals.size()} meals, ${chart.episodes.size()} pain entries.|">Last 30 days.</p>
-    <p th:if="${chart.threshold == null}">
-        No fat limit set, so no limit line. <a th:href="@{/settings}">Set one</a>
-    </p>
 
     <div th:if="${chart.meals.isEmpty() and chart.episodes.isEmpty()}" class="empty">
         <p>Nothing logged in the last <span th:text="${days}">30</span> days, so there is nothing to draw yet.</p>
@@ -43,10 +40,8 @@
         {label: 'Pain (0–10)', data: episodes, yAxisID: 'pain', backgroundColor: '#7b52b9',
             pointStyle: 'triangle', pointRadius: 7, clip: false},
     ];
-    if (threshold !== null) {
-        datasets.push({label: 'Fat limit', type: 'line', data: [{x: from, y: +threshold}, {x: to, y: +threshold}],
-            yAxisID: 'fat', borderColor: '#b00020', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5});
-    }
+    datasets.push({label: 'Fat limit', type: 'line', data: [{x: from, y: +threshold}, {x: to, y: +threshold}],
+        yAxisID: 'fat', borderColor: '#b00020', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5});
     const day = ms => new Date(ms).toLocaleDateString(undefined, {timeZone: 'UTC', day: 'numeric', month: 'short'});
     const time = ms => new Date(ms).toLocaleString(undefined,
         {timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});

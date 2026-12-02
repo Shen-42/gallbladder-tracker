@@ -11,16 +11,15 @@
 </head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<main th:with="total=${meal.fatTotal()}, over=${threshold != null and total > threshold}">
+<main th:with="total=${meal.fatTotal()}, over=${total > threshold}">
     <h1 th:text="${#temporals.format(meal.eatenAt, 'EEE d MMM, HH:mm')}">Meal</h1>
     <p><a th:href="@{/days/{d}(d=${meal.eatenAt.toLocalDate()})}">&larr; Timeline for this day</a></p>
 
     <p class="total" th:classappend="${over} ? 'over'">
         <strong th:text="|${#numbers.formatDecimal(total, 1, 1)} g fat|">0 g fat</strong>
-        <span th:if="${threshold == null}">· No fat limit set yet. <a th:href="@{/settings}">Set one</a></span>
         <span th:if="${over}"
               th:text="|· Over your ${#numbers.formatDecimal(threshold, 1, 1)} g limit by ${#numbers.formatDecimal(total - threshold, 1, 1)} g|"></span>
-        <span th:if="${threshold != null and !over}"
+        <span th:unless="${over}"
               th:text="|· Within your ${#numbers.formatDecimal(threshold, 1, 1)} g limit|"></span>
     </p>
 

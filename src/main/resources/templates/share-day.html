@@ -25,7 +25,7 @@
             <th:block th:if="${e.meal != null}">
                 <strong th:text="|${#temporals.format(e.at, 'HH:mm')} Meal|">08:00 Meal</strong>
                 <span th:with="fat=${#numbers.formatDecimal(e.meal.fatTotal(), 1, 1)}"
-                      th:text="${threshold == null} ? |· ${fat} g fat| : |· ${fat} g fat (limit ${#numbers.formatDecimal(threshold, 1, 1)} g)|"></span>
+                      th:text="|· ${fat} g fat (limit ${#numbers.formatDecimal(threshold, 1, 1)} g)|"></span>
                 <strong th:if="${e.overThreshold}" class="flag">over limit</strong>
                 <ul>
                     <li th:each="i : ${e.meal.items}"

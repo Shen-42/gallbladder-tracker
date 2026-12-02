@@ -11,7 +11,7 @@
 </head>
 <body>
 <nav th:replace="~{fragments :: nav}"></nav>
-<main th:with="limit=${s.threshold == null} ? null : ${#numbers.formatDecimal(s.threshold, 1, 1)}">
+<main th:with="limit=${#numbers.formatDecimal(s.threshold, 1, 1)}">
     <h1>Summary</h1>
 
     <div th:if="${s.meals() == 0 and s.pendingMeals == 0 and s.episodes == 0}" class="empty">
@@ -23,12 +23,7 @@
         </div>
     </div>
 
-    <p th:if="${s.threshold == null}">
-        Set a fat limit to split meals into over and within it.
-        <a th:href="@{/settings}">Go to Settings</a>
-    </p>
-
-    <table class="two-by-two" th:if="${s.threshold != null}" th:fragment="twoByTwo">
+    <table class="two-by-two" th:fragment="twoByTwo">
         <caption th:text="|Meals followed by pain within ${s.lookbackHours} h|">Meals followed by pain</caption>
         <thead>
         <tr><th></th><th>Followed by pain</th><th>Not followed</th><th>Meals</th></tr>

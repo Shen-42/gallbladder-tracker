@@ -36,7 +36,7 @@ public class TimelineService {
 
         List<Entry> entries = new ArrayList<>();
         for (Meal meal : meals.findEatenBetween(from, to)) {
-            boolean over = threshold != null && meal.fatTotal().compareTo(threshold) > 0;
+            boolean over = meal.fatTotal().compareTo(threshold) > 0;
             entries.add(new Entry(meal.getEatenAt(), meal, null, over));
         }
         for (Episode episode : episodes.findStartedBetween(from, to)) {

@@ -10,7 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-<main th:with="limit=${s.threshold == null} ? null : ${#numbers.formatDecimal(s.threshold, 1, 1)}">
+<main th:with="limit=${#numbers.formatDecimal(s.threshold, 1, 1)}">
     <h1>Meal fat and pain record</h1>
     <p class="shared-banner">
         Shared read-only by the patient<span th:if="${link.label != null}" th:text="| with ${link.label}|"></span>.
@@ -18,7 +18,6 @@
     </p>
 
     <h2>Meals followed by pain</h2>
-    <p th:if="${s.threshold == null}" class="muted">No fat limit per meal has been set, so meals aren't split by fat.</p>
     <table th:replace="~{summary :: twoByTwo}"></table>
     <ul class="items">
         <li th:text="|From ${s.meals()} meals and ${s.episodes} episodes, all time.|"></li>

@@ -18,7 +18,7 @@ public class ChartService {
     public record Point(LocalDateTime at, BigDecimal value, long id) {
     }
 
-    /** {@code threshold} is null when no fat limit is set. Covers {@code from} to {@code to}, both included. */
+    /** Covers {@code from} to {@code to}, both included. */
     public record ChartData(LocalDate from, LocalDate to, List<Point> meals, List<Point> episodes, BigDecimal threshold) {
     }
 

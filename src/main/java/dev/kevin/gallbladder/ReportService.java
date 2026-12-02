@@ -104,28 +104,23 @@ public class ReportService {
     private void addCounts(Document document, Summary s, Fonts f) {
         document.add(heading("Meals followed by pain", f));
         String window = s.lookbackHours() + (s.lookbackHours() == 1 ? " hour" : " hours");
-        if (s.threshold() == null) {
-            document.add(paragraph("No fat threshold per meal has been set, so meals are not split by fat content. "
-                    + s.followed() + " of " + s.meals() + " meals were followed by pain onset within " + window + ".", f.body(), 2));
-        } else {
-            String limit = grams(s.threshold());
-            document.add(paragraph("Fat threshold per meal: " + limit + " grams. A meal counts as followed by pain "
-                    + "when an episode began at the time of the meal or up to " + window + " after it.", f.body(), 2));
+        String limit = grams(s.threshold());
+        document.add(paragraph("Fat threshold per meal: " + limit + " grams. A meal counts as followed by pain "
+                + "when an episode began at the time of the meal or up to " + window + " after it.", f.body(), 2));
 
-            PdfPTable table = new PdfPTable(new float[]{2.2f, 1.6f, 1.6f, 1f});
-            table.setWidthPercentage(100);
-            table.setSpacingBefore(6);
-            for (String h : new String[]{"", "Pain onset within " + window, "No pain within " + window, "Meals"}) {
-                table.addCell(cell(h, f.cellBold(), Element.ALIGN_CENTER));
-            }
-            row(table, "Over " + limit + " g fat", s.overFollowed(), s.overNotFollowed(), s.over(), s, f);
-            row(table, "At or under " + limit + " g fat", s.withinFollowed(), s.withinNotFollowed(), s.within(), s, f);
-            table.addCell(cell("All meals", f.cellBold(), Element.ALIGN_LEFT));
-            table.addCell(cell(String.valueOf(s.followed()), f.cell(), Element.ALIGN_CENTER));
-            table.addCell(cell(String.valueOf(s.notFollowed()), f.cell(), Element.ALIGN_CENTER));
-            table.addCell(cell(String.valueOf(s.meals()), f.cell(), Element.ALIGN_CENTER));
-            document.add(table);
+        PdfPTable table = new PdfPTable(new float[]{2.2f, 1.6f, 1.6f, 1f});
+        table.setWidthPercentage(100);
+        table.setSpacingBefore(6);
+        for (String h : new String[]{"", "Pain onset within " + window, "No pain within " + window, "Meals"}) {
+            table.addCell(cell(h, f.cellBold(), Element.ALIGN_CENTER));
         }
+        row(table, "Over " + limit + " g fat", s.overFollowed(), s.overNotFollowed(), s.over(), s, f);
+        row(table, "At or under " + limit + " g fat", s.withinFollowed(), s.withinNotFollowed(), s.within(), s, f);
+        table.addCell(cell("All meals", f.cellBold(), Element.ALIGN_LEFT));
+        table.addCell(cell(String.valueOf(s.followed()), f.cell(), Element.ALIGN_CENTER));
+        table.addCell(cell(String.valueOf(s.notFollowed()), f.cell(), Element.ALIGN_CENTER));
+        table.addCell(cell(String.valueOf(s.meals()), f.cell(), Element.ALIGN_CENTER));
+        document.add(table);
 
         StringBuilder notes = new StringBuilder();
         notes.append(s.medianOnset() == null
@@ -180,9 +175,7 @@ public class ReportService {
         double span = Duration.between(start, data.to().plusDays(1).atStartOfDay()).toMinutes();
 
         double maxFat = data.meals().stream().mapToDouble(p -> p.value().doubleValue()).max().orElse(0);
-        if (data.threshold() != null) {
-            maxFat = Math.max(maxFat, data.threshold().doubleValue());
-        }
+        maxFat = Math.max(maxFat, data.threshold().doubleValue());
         double step = niceStep(Math.max(maxFat, 1) * 1.1 / 4);
         double fatTop = step * Math.ceil(Math.max(maxFat, 1) * 1.1 / step);
 
@@ -208,17 +201,15 @@ public class ReportService {
         }
 
         // Threshold
-        if (data.threshold() != null) {
-            float y = (float) (bottom + data.threshold().doubleValue() / fatTop * (top - bottom));
-            c.saveState();
-            c.setColorStroke(LIMIT);
-            c.setLineWidth(1);
-            c.setLineDash(4, 3, 0);
-            c.moveTo(left, y);
-            c.lineTo(right, y);
-            c.stroke();
-            c.restoreState();
-        }
+        float y = (float) (bottom + data.threshold().doubleValue() / fatTop * (top - bottom));
+        c.saveState();
+        c.setColorStroke(LIMIT);
+        c.setLineWidth(1);
+        c.setLineDash(4, 3, 0);
+        c.moveTo(left, y);
+        c.lineTo(right, y);
+        c.stroke();
+        c.restoreState();
 
         // Points
         c.setColorFill(MEAL);
@@ -240,16 +231,14 @@ public class ReportService {
         c.setColorFill(PAIN);
         triangle(c, left + 143, ly + 2.5f, 3.5f);
         text(c, Element.ALIGN_LEFT, "Pain episode, severity 0 to 10 (right axis)", left + 149, ly, MUTED);
-        if (data.threshold() != null) {
-            c.saveState();
-            c.setColorStroke(LIMIT);
-            c.setLineDash(4, 3, 0);
-            c.moveTo(left + 318, ly + 2.5f);
-            c.lineTo(left + 336, ly + 2.5f);
-            c.stroke();
-            c.restoreState();
-            text(c, Element.ALIGN_LEFT, "Fat threshold per meal", left + 340, ly, MUTED);
-        }
+        c.saveState();
+        c.setColorStroke(LIMIT);
+        c.setLineDash(4, 3, 0);
+        c.moveTo(left + 318, ly + 2.5f);
+        c.lineTo(left + 336, ly + 2.5f);
+        c.stroke();
+        c.restoreState();
+        text(c, Element.ALIGN_LEFT, "Fat threshold per meal", left + 340, ly, MUTED);
     }
 
     private static float x(Point p, LocalDateTime start, double span, float left, float right) {
