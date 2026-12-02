@@ -85,17 +85,17 @@ class SummaryServiceTest {
     }
 
     @Test
-    void usesTheSixHourDefaultAndPutsEveryMealWithinWhenNoLimitIsSet() {
+    void usesTheDefaultsWhenNothingIsSet() {
         LocalDateTime t = NOW.minusDays(1);
         meal(t, "500");
         episode(t.plusHours(6));
 
         Summary s = service.summary();
 
-        assertThat(s.threshold()).isNull();
+        assertThat(s.threshold()).isEqualByComparingTo(Settings.DEFAULT_FAT_THRESHOLD_GRAMS);
         assertThat(s.lookbackHours()).isEqualTo(6);
-        assertThat(s.withinFollowed()).isOne();
-        assertThat(s.over()).isZero();
+        assertThat(s.overFollowed()).isOne();
+        assertThat(s.within()).isZero();
     }
 
     @Test

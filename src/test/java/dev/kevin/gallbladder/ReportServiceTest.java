@@ -65,7 +65,7 @@ class ReportServiceTest {
     void emptyPeriodStillMakesAReport() throws IOException {
         String text = text(service.pdf(LocalDate.of(2026, 11, 15), LocalDate.of(2026, 11, 15)));
 
-        assertThat(text).contains("(1 day)").contains("No fat threshold per meal has been set")
+        assertThat(text).contains("(1 day)").contains("Fat threshold per meal: 10 grams")
                 .contains("No episodes were recorded in this period.");
     }
 

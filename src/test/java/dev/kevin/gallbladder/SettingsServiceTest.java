@@ -25,10 +25,10 @@ class SettingsServiceTest {
     }
 
     @Test
-    void noThresholdByDefaultAndLookbackDefaultsTo6Hours() {
+    void thresholdDefaultsTo10GramsAndLookbackTo6Hours() {
         Settings current = settings.current();
 
-        assertThat(current.getFatThresholdGrams()).isNull();
+        assertThat(current.getFatThresholdGrams()).isEqualByComparingTo(Settings.DEFAULT_FAT_THRESHOLD_GRAMS);
         assertThat(current.getLookbackHours()).isEqualTo(Settings.DEFAULT_LOOKBACK_HOURS);
     }
 
@@ -44,12 +44,12 @@ class SettingsServiceTest {
     }
 
     @Test
-    void clearingGoesBackToNoThresholdAndTheDefaultLookback() {
+    void clearingGoesBackToTheDefaults() {
         save("15", 6);
         save(null, null);
         reloadFromDatabase();
 
-        assertThat(settings.current().getFatThresholdGrams()).isNull();
+        assertThat(settings.current().getFatThresholdGrams()).isEqualByComparingTo(Settings.DEFAULT_FAT_THRESHOLD_GRAMS);
         assertThat(settings.current().getLookbackHours()).isEqualTo(Settings.DEFAULT_LOOKBACK_HOURS);
     }
 

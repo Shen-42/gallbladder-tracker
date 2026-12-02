@@ -54,7 +54,7 @@ class ChartServiceTest {
             assertThat(p.at()).isEqualTo(NOW.minusMinutes(30));
             assertThat(p.value()).isEqualByComparingTo("6");
         });
-        assertThat(data.threshold()).isNull();
+        assertThat(data.threshold()).isEqualByComparingTo(Settings.DEFAULT_FAT_THRESHOLD_GRAMS);
     }
 
     @Test

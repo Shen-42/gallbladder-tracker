@@ -59,10 +59,11 @@ class TimelineServiceTest {
     }
 
     @Test
-    void marksNothingWhenNoThresholdIsSet() {
-        meal(DAY.atTime(8, 0), "500");
+    void usesTheDefaultLimitWhenNoneIsSet() {
+        meal(DAY.atTime(8, 0), "10");
+        meal(DAY.atTime(12, 0), "10.5");
 
-        assertThat(timeline.day(DAY)).extracting(TimelineService.Entry::overThreshold).containsExactly(false);
+        assertThat(timeline.day(DAY)).extracting(TimelineService.Entry::overThreshold).containsExactly(false, true);
     }
 
     /** A meal of {@code fatGrams} grams of oil, so its fat total equals {@code fatGrams}. */
